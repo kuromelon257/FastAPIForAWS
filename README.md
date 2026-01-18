@@ -126,6 +126,14 @@ curl -X POST http://localhost:8080/analyze \
 {"output":"ダミーの要約結果です。"}
 ```
 
+Vertex AI Search 取り込み例:
+
+```bash
+curl -X POST http://localhost:8080/vertex/import \
+  -H "Content-Type: application/json" \
+  -d '{"gcs_uri":"gs://your-bucket/path/to/document.pdf"}'
+```
+
 ## セットアップ
 
 前提:
@@ -147,6 +155,12 @@ pip install -e ".[dev]"
 ```
 GEMINI_API_KEY=your_key
 GEMINI_MODEL=gemini-2.0-flash
+VERTEX_PROJECT=your_project_id
+VERTEX_LOCATION=global
+VERTEX_COLLECTION=default_collection
+VERTEX_DATA_STORE=your_data_store_id
+VERTEX_BRANCH=default_branch
+VERTEX_DATA_SCHEMA=content
 ```
 
 ## AWS へのデプロイ候補

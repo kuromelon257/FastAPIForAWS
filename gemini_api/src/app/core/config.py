@@ -11,6 +11,12 @@ class Settings(BaseSettings):
 
     gemini_api_key: str
     gemini_model: str = "gemini-2.0-flash"
+    vertex_project: str = ""
+    vertex_location: str = "global"
+    vertex_collection: str = "default_collection"
+    vertex_data_store: str = ""
+    vertex_branch: str = "default_branch"
+    vertex_data_schema: str = "content"
 
 
 settings = Settings()

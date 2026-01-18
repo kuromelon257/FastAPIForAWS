@@ -6,8 +6,13 @@ from dependency_injector.wiring import Provide, inject
 from fastapi import APIRouter, Depends
 
 from app.api.di import Container
-from app.application.usecases import AnalyzeTextUseCase
-from app.domain.models import AnalyzeRequest, AnalyzeResponse
+from app.application.usecases import AnalyzeTextUseCase, ImportDocumentsUseCase
+from app.domain.models import (
+    AnalyzeRequest,
+    AnalyzeResponse,
+    ImportDocumentsRequest,
+    ImportDocumentsResponse,
+)
 
 router = APIRouter()
 
@@ -21,3 +26,14 @@ async def analyze(
     """テキストを要約して返すエンドポイント。"""
     output = await usecase.execute(text=req.text)
     return AnalyzeResponse(output=output)
+
+
+@router.post("/vertex/import", response_model=ImportDocumentsResponse)
+@inject
+async def import_documents(
+    req: ImportDocumentsRequest,
+    usecase: ImportDocumentsUseCase = Depends(Provide[Container.import_documents_usecase]),
+) -> ImportDocumentsResponse:
+    """GCS 上のドキュメントを Vertex AI Search に取り込む。"""
+    operation_name = await usecase.execute(gcs_uri=req.gcs_uri)
+    return ImportDocumentsResponse(operation_name=operation_name)
