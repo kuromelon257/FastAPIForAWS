@@ -19,10 +19,7 @@ class GeminiClient:
 
     async def generate(self, *, prompt: str) -> str:
         """指定プロンプトで生成し、テキストのみ返す。"""
-        # 動作確認用の固定レスポンス。実運用ではSDK呼び出しを有効化する。
-        # resp = self._client.models.generate_content(
-        #     model=self._model,
-        #     contents=prompt,
-        # )
-        # return (resp.text or "").strip()
-        return "ダミーの要約結果です。"
+        resp = self._client.models.generate_content(
+            model=self._model,
+            contents=prompt,
+        )
