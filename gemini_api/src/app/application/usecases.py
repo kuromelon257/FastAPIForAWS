@@ -13,7 +13,8 @@ class AnalyzeTextUseCase:
         self._gemini = gemini
 
     async def execute(self, *, text: str) -> str:
-        """テキストを要約して返す。"""
+        # テキストを要約して返すメソッド。
+        # 指定されたテキストに対して、重要点を箇条書きでまとめるよう Gemini にプロンプトを送信します。
         prompt = f"次の文章を要約し、重要点を箇条書きで返して:\n\n{text}"
         return await self._gemini.generate(prompt=prompt)
 
@@ -26,5 +27,6 @@ class ImportDocumentsUseCase:
         self._vertex_search = vertex_search
 
     async def execute(self, *, gcs_uri: str) -> str:
-        """GCS 上のドキュメントを取り込み、操作名を返す。"""
+        # GCS 上のドキュメントを取り込み、操作名を返すメソッド。
+        # Vertex AI Search のクライアントを使用して、指定された GCS URI からのドキュメントインポートを開始します。
         return await self._vertex_search.import_documents(gcs_uri=gcs_uri)

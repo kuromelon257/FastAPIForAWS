@@ -18,7 +18,8 @@ class GeminiClient:
         self._model = model
 
     async def generate(self, *, prompt: str) -> str:
-        """指定プロンプトで生成し、テキストのみ返す。"""
+        # 指定プロンプトで生成し、テキストのみ返すメソッド。
+        # 設定されたモデルを使用してコンテンツを生成し、結果のテキスト部分を返します。
         resp = self._client.models.generate_content(
             model=self._model,
             contents=prompt,

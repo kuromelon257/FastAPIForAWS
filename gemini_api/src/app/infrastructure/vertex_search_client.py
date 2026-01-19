@@ -28,7 +28,8 @@ class VertexSearchClient:
         self._data_schema = data_schema
 
     def _branch_path(self) -> str:
-        """取り込み先の branch リソース名を生成する。"""
+        # 取り込み先の branch リソース名を生成するヘルパーメソッド。
+        # プロジェクト、ロケーション、コレクションなどの設定に基づいて、正しいリソースパスを構築します。
         if self._collection:
             return (
                 "projects/"
@@ -42,7 +43,8 @@ class VertexSearchClient:
         )
 
     async def import_documents(self, *, gcs_uri: str) -> str:
-        """GCS URI を指定して取り込みを開始し、操作名を返す。"""
+        # GCS URI を指定して取り込みを開始し、操作名を返すメソッド。
+        # 指定された GCS パスを入力として、ドキュメントのインポートリクエストを作成し、実行します。
         request = discoveryengine_v1.ImportDocumentsRequest(
             parent=self._branch_path(),
             gcs_source=discoveryengine_v1.GcsSource(
